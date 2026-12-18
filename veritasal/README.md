@@ -20,3 +20,9 @@ npm run preview
 
 [维护入口](AGENTS.md) · [内容](docs/CONTENT.md) · [开发](docs/ARCHITECTURE.md) · [视觉](docs/DESIGN.md) · [发布](docs/DEPLOYMENT.md)
 本分支以 sample.svg 和 sign.svg 示意版式，正式照片与手写签名保留在独立素材包。
+
+## 内容入口
+
+[文章](src/content/blog) · [兴趣笔记](src/content/explore) · [作品](src/content/works) · [维护记录](CHANGELOG.md)
+
+每次修改从 veritasal-v3 建立 veritasal/ 开头的分支，提交后检查 Actions 的 Veritasal preview。将合并请求指向 veritasal-v3，保留 main 原站。
