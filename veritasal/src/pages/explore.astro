@@ -1,0 +1,18 @@
+---
+import Frame from '../components/Frame.astro'
+import {fields,projects,posts,notes} from '../lib/data'
+---
+<Frame page="explore">
+<div class="mast"><h1>兴趣空间 <em>Explore</em></h1><div class="jump">{fields.map(f=><a href={'#'+f.id}>{f.title} ↓</a>)}</div></div>
+{fields.map((f,i)=><article class="study" id={f.id}>
+<div><div class="land"><img src={'../'+'sample.svg'} alt={f.title}/></div>
+<div class="legend"><em>0{i+1} / {f.en}</em><small>{f.topics}</small></div>
+{i===1&&<div class="crop"><img id="sample" src="../sample.svg" alt="海岸画幅练习" loading="lazy"/><div class="jump">{['原图','16:9','2.35:1'].map((v,j)=><button data-ratio={['auto','16/9','2.35'][j]} aria-pressed={j===0}>{v}</button>)}</div></div>}
+</div>
+<div><h2>{f.title}</h2><p>{f.summary}</p>
+{notes[i].map(({title,Content,slugId},j)=><details id={slugId} open={j===0}><summary>{title}</summary><Content/></details>)}
+{i===0&&projects.filter(p=>p.interests.includes('木工')).slice(0,2).map(p=><a class="line" href={'../works/index.html#'+p.id}>{p.title}<small>作品 ↗</small></a>)}
+{i===2&&posts.filter(p=>["post-7","post-0"].includes(p.slug)).map(p=><a class="line" href={'../blog/index.html#'+p.slug}>{p.title}<small>文章 ↗</small></a>)}
+{i===1&&<a class="line" href="../works/index.html#crop">海岸画幅练习<small>作品 ↗</small></a>}
+</div></article>)}
+</Frame>

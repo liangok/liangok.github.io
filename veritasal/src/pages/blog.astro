@@ -1,0 +1,8 @@
+---
+import Frame from '../components/Frame.astro'
+import Post from '../components/Post.astro'
+import {posts} from '../lib/data'
+---
+<Frame page="blog"><div class="reading"><h1>文章 <em>Blog</em></h1><p>技术笔记、读书摘录和日常随笔。站内文章点击展开，带箭头的旧文在新窗口打开。</p>
+<div class="controls"><input type="search" placeholder="搜索文章" aria-label="搜索文章"/><select aria-label="文章分类"><option value="">所有分类</option>{Array.from(new Set(posts.map(p=>p.tag))).map(x=><option>{x}</option>)}</select><select aria-label="年份"><option value="">全部年份</option>{[...new Set(posts.map(p=>p.date.slice(0,4)))].map(y=><option>{y}</option>)}</select><button id="order">最新在前 ↓</button></div>
+<div id="list">{posts.map(p=><Post p={p}/>)}</div><button id="more">加载更多 ↓</button><p id="count" role="status"></p></div></Frame>

@@ -1,0 +1,6 @@
+---
+const {p,home=false}=Astro.props
+const {Content}=p
+---
+{p.href||home?<a class="post item" href={p.href||'blog/index.html#'+p.slug} target={p.href?'_blank':undefined} rel="noopener" id={p.slug} data-filter={p.tag+' '+p.date.slice(0,4)} data-text={p.path||p.body}><time>{p.date}</time><div><h3>{p.title}</h3><p>{p.summary}</p></div><small>{p.tag}</small><span>↗</span></a>:
+<details class="item essay" id={p.slug} data-filter={p.tag+' '+p.date.slice(0,4)} data-text={p.body}><summary><time>{p.date}　{p.tag}</time><h3>{p.title}</h3><p>{p.summary}</p></summary><Content/></details>}

@@ -1,0 +1,22 @@
+---
+import {nav,hero} from '../lib/data'
+import '../styles/global.css'
+const {page}=Astro.props
+const home=page==='home',base=home?'./':'../'
+---
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{nav[page]} · Veritasal</title><meta name="description" content="Aokai 的个人网站，记录木工、摄影与编程中的发现和创作。"/>
+<script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem('veritasal-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script></head>
+<body><div id="site" data-count={import.meta.env.PUBLIC_VIEWS==="on"?"on":"off"} data-page={page}>
+<header class:list={{glass:home}}><div class="top">
+<a class="brand" href={base+'index.html'}>Veritasal</a>
+<nav id="links">{Object.entries(nav).slice(0,5).map(([key,label])=><a aria-current={key===page?'page':undefined} href={base+(key==='home'?'':key+'/')+'index.html'}>{label}</a>)}</nav>
+<a class="icon" aria-label="全站搜索" href={base+'search/index.html'} id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></a>
+<button class="icon" id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button>
+<button class="icon" id="menu" aria-label="导航菜单" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+{home&&<div class="hero"><img class="sea" src={hero} alt="暮色中的海岸与栈桥" fetchpriority="high"/><div class="signature"><h1><img src="sign.svg" alt="Veritasal"/></h1><p>Stay Hungry, Stay Foolish</p></div>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor"><path opacity=".24" d="M-100 39Q180 -5 370 39T760 39T1150 39T1570 39V90H-100Z"/><path opacity=".37" d="M-100 42Q110 77 320 38T760 38T1200 38T1600 38V90H-100Z"/><path d="M0 53Q200 23 400 55T850 54T1240 53Q1350 71 1440 46V85H0Z"/></g></svg></div>}
+<main><slot/></main>
+<footer><a href={base+'index.html'} class="brand">Veritasal</a><a href="https://github.com/liangok">GitHub ↗</a><button id="share">分享页面</button><button id="up">回到顶部 ↑</button></footer>
+<div id="msg" role="status"></div></div>
+<script is:inline src={base+'site.js'}></script></body></html>

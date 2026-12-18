@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env*
+*.db*
+Veritasal-V1.html
+Veritasal-*.html

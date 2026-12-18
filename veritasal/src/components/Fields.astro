@@ -1,0 +1,5 @@
+---
+import {fields} from '../lib/data'
+const {home=false}=Astro.props
+---
+<div class="fields">{fields.map((f,i)=><a id={'entry-'+f.id} href={(home?'explore/index.html':'')+'#'+f.id}><div class="photo"><img src={(home?'':'../')+''+'sample.svg'} alt=""/></div><div class="caption">{f.title}<em>{f.en}</em><span>↗</span></div>{!home&&<p>{f.summary}</p>}</a>)}</div>

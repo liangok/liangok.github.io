@@ -1,0 +1,16 @@
+---
+import Frame from '../components/Frame.astro'
+import {projects} from '../lib/data'
+---
+<Frame page="works">
+<div class="mast"><h1>作品 <em>Works</em></h1><a href="#catalog">作品索引 ↓</a></div>
+<div class="gallery">{projects.map((p,i)=><article id={p.id}>
+<button class="zoom" aria-label={'放大查看'+p.title}><img class:list={['art',{cover:p.kind==='AI 影像'}]} src={'../'+p.image} alt={p.title} loading={i>1?'lazy':'eager'}/></button>
+<div><small>{p.kind}　 /　 {p.status}</small><h2>{p.title}</h2><p>{p.summary}</p>{p.Content&&<p.Content/>}
+{p.id==='bench'&&<details><summary>端钳与桌卡的夹持关系</summary><button class="zoom"><img class="art" src="../vise.svg" alt="端钳与桌卡俯视图"/></button></details>}
+<a href={'../explore/index.html#'+(p.kind==='家具设计'?'woodworking':'photography')}>{p.kind==='家具设计'?'木工笔记':'构图练习'} ↗</a></div>
+</article>)}</div>
+<section id="catalog"><h2>作品索引</h2><div class="controls"><input type="search" placeholder="输入作品名或关键词" aria-label="搜索作品"/><select aria-label="类型"><option value="">所有类型</option><option>构图练习</option></select><select aria-label="兴趣"><option value="">所有方向</option><option>摄影</option></select><button id="order">标题升序 ↑</button></div>
+<div id="list">{projects.map(p=><a class="item line" data-filter={[p.kind,...p.interests].join(' ')} data-text={p.summary+p.words} href={'#'+p.id}>{p.title}<small>{p.kind}　·　{p.status}　↑</small></a>)}</div><p id="count" role="status"></p></section>
+<dialog aria-label="作品大图"><div class="tools"><button id="prev">← 上一张</button><button id="enlarge">放大</button><button id="next">下一张 →</button><button id="close">关闭 ×</button></div><div class="canvas"><img src={"../"+projects[0].image} alt=""/></div><p></p></dialog>
+</Frame>

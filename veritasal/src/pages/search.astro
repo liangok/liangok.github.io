@@ -1,0 +1,7 @@
+---
+import Frame from '../components/Frame.astro'
+import {search} from '../lib/data'
+---
+<Frame page="search"><div class="reading"><h1>全站搜索 <em>Search</em></h1>
+<div class="controls"><input type="search" aria-label="搜索关键词" placeholder="输入标题、兴趣或关键词…"/><select aria-label="模块"><option value="">全部模块</option>{[...new Set(search.map(x=>x.group))].map(x=><option>{x}</option>)}</select></div>
+<p id="count" role="status"></p><div id="list">{search.map(s=><a class="item result" data-filter={s.group} data-text={s.words} href={'../'+s.target.replace(/^([^#]+)/,'$1/index.html')}><small>{[s.group,s.type,...s.interests].join('　 /　 ')}</small><h3>{s.title} ↗</h3><p>{s.summary}</p></a>)}</div></div></Frame>

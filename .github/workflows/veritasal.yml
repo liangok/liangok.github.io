@@ -1,0 +1,30 @@
+name: Veritasal preview
+on:
+  push:
+    branches: [veritasal-v3, 'veritasal/**']
+  pull_request:
+    branches: [veritasal-v3]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: veritasal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: veritasal/package-lock.json
+      - run: npm ci
+      - run: npm run portable
+      - run: node check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veritasal-preview
+          path: |
+            veritasal/dist/
+            veritasal/Veritasal-V3.html

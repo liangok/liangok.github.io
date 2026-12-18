@@ -1,0 +1,12 @@
+---
+import Frame from '../components/Frame.astro'
+import Fields from '../components/Fields.astro'
+import Post from '../components/Post.astro'
+import {posts,projects} from '../lib/data'
+---
+<Frame page="home">
+<section class="first"><a class="heading" href="explore/index.html"><h2>兴趣空间</h2><em>Explore</em><i></i><span>全部兴趣 ↗</span></a><Fields home/></section>
+<section><a class="heading" href="blog/index.html"><h2>文章归档</h2><em>Blog</em><i></i><span>所有文章 ↗</span></a>{posts.slice(0,3).map(p=><Post p={p} home/>)}</section>
+<section><a class="heading" href="works/index.html"><h2>精选作品</h2><em>Works</em><i></i><span>全部作品 ↗</span></a><div class="pair">{projects.slice(0,2).map(p=><a href={'works/index.html#'+p.id}><img loading="lazy" class:list={['art',{cover:p.kind==='AI 影像'}]} src={p.image} alt={p.title}/><h3>{p.title}</h3><small>{p.status}</small></a>)}</div></section>
+<section class="intro"><h2>你好，我是 Aokai。</h2><p>我喜欢编程、摄影和木工。这里记录动手前的想法，以及试过之后的发现。</p><a href="about/index.html">关于我　↗</a></section>
+</Frame>
